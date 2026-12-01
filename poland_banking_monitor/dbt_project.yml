@@ -1,0 +1,28 @@
+name: 'poland_banking_monitor'
+version: '1.0.0'
+
+profile: 'poland_banking_monitor'
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+
+models:
+  poland_banking_monitor:
+    # Config indicated by + and applies to all files under models/example/
+    staging:
+       +schema: staging
+       +materialized: view
+    intermediate:
+       +schema: intermediate
+       +materialized: table
+    marts:
+       +schema: marts
+       +materialized: table

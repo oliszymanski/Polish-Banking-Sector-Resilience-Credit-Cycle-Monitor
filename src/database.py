@@ -2,7 +2,7 @@ from types import TracebackType
 import pandas as pd
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Engine, URL
-from config import DatabaseConfig
+from src.config import DatabaseConfig
 
 
 class SQLServerGateway:

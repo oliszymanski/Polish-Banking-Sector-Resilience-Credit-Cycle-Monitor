@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_macro
+    description: "Cleaned monthly Polish macroeconomic and FX indicators at (reporting_month, indicator_code) grain."
+    columns:
+      - name: reporting_month
+        tests: [not_null]
+      - name: indicator_code
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['NBP_REF_RATE', 'CPI_YOY', 'EURPLN', 'USDPLN']
+      - name: indicator_value
+        tests: [not_null]

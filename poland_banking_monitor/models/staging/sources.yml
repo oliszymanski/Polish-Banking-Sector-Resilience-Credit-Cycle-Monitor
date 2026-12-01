@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: poland_banking_raw
+    database: PolandBankingAnalytics
+    schema: raw
+    loaded_at_field: loaded_at_utc
+    freshness:
+      warn_after: { count: 45, period: day }
+      error_after: { count: 75, period: day }
+    tables:
+      - name: macro_series
+        description: "Monthly Polish macroeconomic and FX series (NBP reference rate, CPI YoY, EUR/PLN, USD/PLN)."
+        columns:
+          - name: reporting_month
+            tests: [not_null]
+          - name: indicator_code
+            tests: [not_null]
+          - name: indicator_value
+            tests: [not_null]
+      - name: knf_monthly_metrics
+        description: "Monthly KNF banking sector supervisory metrics across sector segments."
+        columns:
+          - name: reporting_month
+            tests: [not_null]
+          - name: sector_segment
+            tests: [not_null]
+          - name: metric_code
+            tests: [not_null]

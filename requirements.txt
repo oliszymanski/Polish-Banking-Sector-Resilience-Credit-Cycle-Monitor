@@ -1,0 +1,10 @@
+pandas
+sqlalchemy
+pymssql
+python-dotenv
+requests
+openpyxl
+streamlit
+plotly
+dbt-core
+dbt-sqlserver[mssql]
